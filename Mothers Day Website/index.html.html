@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Mother 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    color: white;
+    background: black;
+    overflow-x: hidden;
+}
+
+/* ===== CINEMATIC SLIDESHOW ===== */
+.slideshow {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    z-index: -2;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: fadeShow 15s infinite;
+    filter: brightness(0.75) contrast(1.1);
+}
+
+.s1 { background-image: url("https://i.pinimg.com/736x/08/d7/75/08d775948b24df5054b713480f2cd87b.jpg"); animation-delay: 0s; }
+.s2 { background-image: url("https://i.pinimg.com/736x/38/27/68/382768cb5c102de5cce145b475875b4b.jpg"); animation-delay: 5s; }
+.s3 { background-image: url("https://i.pinimg.com/736x/42/1e/e5/421ee580269df601bdc44e8eba017792.jpg"); animation-delay: 10s; }
+
+@keyframes fadeShow {
+    0% {opacity:0;}
+    10% {opacity:1;}
+    30% {opacity:1;}
+    40% {opacity:0;}
+    100% {opacity:0;}
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at top, rgba(0,0,0,0.2), rgba(0,0,0,0.8));
+    z-index: -1;
+}
+
+/* ===== INTRO ===== */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    transition: opacity 1.2s ease;
+}
+
+#intro h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: #ff4da6;
+    text-shadow: 0 0 25px #ff4da6;
+}
+
+button {
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4da6;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 0 15px #ff4da6;
+}
+
+/* ===== TITLE ===== */
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 65px;
+    text-align: center;
+    margin-top: 40px;
+    color: #ff4da6;
+    text-shadow: 0 0 20px #ff4da6;
+}
+
+/* ===== CARD ===== */
+.card {
+    width: 85%;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    text-align: center;
+}
+
+/* ===== LETTER ===== */
+.letter-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 1s ease;
+}
+
+.letter.open .letter-content {
+    max-height: 300px;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.07);
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart {
+    position: fixed;
+    font-size: 18px;
+    animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-90px);}
+    100% {transform: translateY(0);}
+}
+
+/* ===== CONFETTI ===== */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: pink;
+    top: -10px;
+    animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ===== NETFLIX STYLE SECTIONS ===== */
+.section-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #ffb3d9;
+}
+
+.story {
+    margin: 10px 0;
+    padding: 10px;
+    border-left: 3px solid #ff4da6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDESHOW -->
+<div class="slideshow">
+    <div class="slide s1"></div>
+    <div class="slide s2"></div>
+    <div class="slide s3"></div>
+</div>
+
+<div class="overlay"></div>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>A Gift For You 💖</h1>
+    <button onclick="enter()">Enter</button>
+</div>
+
+<h1>Happy Mother’s Day 💖</h1>
+
+<!-- MAIN MESSAGE -->
+<div class="card">
+    <p>
+        Thank you maa for everything — for being my strength, my mind, and my forever home ❤️
+    </p>
+    <p>
+        Love you loads mama 🌍❤️
+    </p>
+    <div id="surprise">I LOVE YOU MOM 💖</div>
+</div>
+
+<!-- LETTER -->
+<div class="card letter" onclick="toggleLetter(this)">
+    <h3>💌 Open Letter</h3>
+    <div class="letter-content">
+        <p>
+        Dear Mom,<br><br>
+        You are my strength, my peace, and my forever home.  
+        Every moment with you is love I can never repay ❤️
+        </p>
+    </div>
+</div>
+
+<!-- GALLERY -->
+<div class="card">
+    <h3>📸 Memories</h3>
+    <div class="gallery">
+        <img src="https://i.pinimg.com/736x/08/d7/75/08d775948b24df5054b713480f2cd87b.jpg">
+        <img src="https://i.pinimg.com/736x/38/27/68/382768cb5c102de5cce145b475875b4b.jpg">
+        <img src="https://i.pinimg.com/736x/42/1e/e5/421ee580269df601bdc44e8eba017792.jpg">
+    </div>
+</div>
+
+<!-- NETFLIX STYLE STORIES -->
+<div class="card">
+    <div class="section-title">🌸 Our Story</div>
+    <div class="story">Every hug = safety ❤️</div>
+    <div class="story">Every lesson = strength 💪</div>
+    <div class="story">Every moment = love forever 💖</div>
+</div>
+
+<script>
+
+/* INTRO */
+function enter(){
+    document.getElementById("intro").style.opacity = "0";
+    setTimeout(()=>document.getElementById("intro").style.display="none",1200);
+}
+
+/* SURPRISE */
+function showSurprise(){
+    document.getElementById("surprise").style.display="block";
+}
+
+/* LETTER */
+function toggleLetter(el){
+    el.classList.toggle("open");
+}
+
+/* HEARTS */
+function createHearts(){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.top = Math.random()*100 + "vh";
+    h.style.animationDuration = (3+Math.random()*4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+}
+setInterval(createHearts, 400);
+
+/* CONFETTI */
+function confetti(){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = ["#ff4da6","#ffcc00","#66ffcc","#ffffff"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+}
+setInterval(confetti, 200);
+
+</script>
+
+</body>
+</html>
